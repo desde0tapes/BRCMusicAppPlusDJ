@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<NoWarn>$(NoWarn);CS0436</NoWarn>
+		<TargetFramework>net472</TargetFramework>
+		<AssemblyName>BRCMusicAppPlusDJ</AssemblyName>
+		<Product>BRC Music App Plus</Product>
+		<Description>Standalone custom music player for the Bomb Rush Cyberfunk phone music app. Songs load lazily from a live folder. Two decks version.</Description>
+		<Version>1.1.0</Version>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<LangVersion>latest</LangVersion>
+		<RestoreAdditionalProjectSources>
+			https://api.nuget.org/v3/index.json;
+			https://nuget.bepinex.dev/v3/index.json
+		</RestoreAdditionalProjectSources>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<BRCPath>C:\Program Files (x86)\Steam\steamapps\common\BombRushCyberfunk</BRCPath>
+		<ManagedPath>$(BRCPath)\Bomb Rush Cyberfunk_Data\Managed</ManagedPath>
+		<DeployPath>C:\Users\mockt\AppData\Roaming\r2modmanPlus-local\BombRushCyberfunk\profiles\testtt\BepInEx\plugins\BRCMusicAppPlus</DeployPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
+		<PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="BepInEx.Core" Version="5.4.21" />
+		<PackageReference Include="BepInEx.PluginInfoProps" Version="1.*" />
+		<PackageReference Include="HarmonyX" Version="2.10.1" />
+		<PackageReference Include="UnityEngine.Modules" Version="2021.3.27" IncludeAssets="compile" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="Assembly-CSharp">
+			<HintPath>$(ManagedPath)\Assembly-CSharp.dll</HintPath>
+			<Private>False</Private>
+			<Publicize>true</Publicize>
+		</Reference>
+		<!-- uGUI (Text, Image, RawImage, CanvasGroup, AspectRatioFitter) is not part of UnityEngine.Modules -->
+		<Reference Include="UnityEngine.UI">
+			<HintPath>$(ManagedPath)\UnityEngine.UI.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
+		<PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2" PrivateAssets="all" />
+	</ItemGroup>
+
+	<!-- Copies the built dll into your r2modman test profile after every build -->
+	<Target Name="DeployToProfile" AfterTargets="Build">
+		<MakeDir Directories="$(DeployPath)" ContinueOnError="true" />
+		<Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DeployPath)" ContinueOnError="true" />
+	</Target>
+
+</Project>
