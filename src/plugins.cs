@@ -345,9 +345,9 @@ namespace BRCMusicAppPlus
             _cfgSongsFolder = Config.Bind("Songs", "Songs Folder", defaultFolder,
                 "Folder that holds your songs. Absolute path, or relative to the BepInEx plugins folder. " +
                 "The folder is watched live: add/remove files while playing and the list updates.");
-            _cfgMaxSongs = Config.Bind("Songs", "Max Songs", 100,
+            _cfgMaxSongs = Config.Bind("Songs", "Max Songs", 999,
                 new ConfigDescription("Maximum number of custom songs listed in the music app (alphabetical order).",
-                    new AcceptableValueRange<int>(1, 1000)));
+                    new AcceptableValueRange<int>(1, 10000)));
             _cfgSubfolders = Config.Bind("Songs", "Include Subfolders", true,
                 "Also scan subfolders of the songs folder.");
             _cfgKeepOriginals = Config.Bind("Songs", "Keep Original Tracklist", true,
@@ -2306,8 +2306,7 @@ namespace BRCMusicAppPlus
 
             // First line shows which deck has the D-pad
             string deckTag = _cfgSecondDeck.Value ? "Deck A " + (DeckBActive ? "[off]" : "[ON]") + "  " : string.Empty;
-            string info = deckTag + "Volume " + _volume + "%\nLeft: back  Right: " +
-                          (_userPaused != null ? "play" : "pause");
+            string info = deckTag + "Volume " + _volume + "%";
             try
             {
                 var list = GetTrackList(out _);
@@ -2480,10 +2479,11 @@ namespace BRCMusicAppPlus
             _bTitle = NewText("Title", _bNpRoot.transform, FontStyle.Bold, Color.white, 0.02f, 0.355f, 0.98f, 0.485f);
             _bArtist = NewText("Artist", _bNpRoot.transform, FontStyle.Normal, new Color32(200, 208, 216, 255), 0.02f, 0.27f, 0.98f, 0.355f);
             _bAlbum = NewText("Album", _bNpRoot.transform, FontStyle.Italic, new Color32(170, 180, 190, 255), 0.02f, 0.205f, 0.98f, 0.27f);
-            _bTime = NewText("Time", _bNpRoot.transform, FontStyle.Bold, new Color32(200, 208, 216, 255), 0.02f, 0.14f, 0.98f, 0.205f);
+            // Moved closer to Album (0.205f): Time sits right under Album, Info right under Time
+            _bTime = NewText("Time", _bNpRoot.transform, FontStyle.Bold, new Color32(200, 208, 216, 255), 0.02f, 0.145f, 0.98f, 0.205f);
             _bTime.text = "0:00 / 0:00";
             _bTimeKey = -1;
-            _bInfo = NewText("Info", _bNpRoot.transform, FontStyle.Normal, new Color32(140, 150, 160, 255), 0.01f, 0.003f, 0.99f, 0.14f);
+            _bInfo = NewText("Info", _bNpRoot.transform, FontStyle.Normal, new Color32(140, 150, 160, 255), 0.01f, 0.025f, 0.99f, 0.145f);
             _bInfo.lineSpacing = 0.9f;
             _bVol = NewText("Volume", _bNpRoot.transform, FontStyle.Bold, Color.white, 0.25f, 0.88f, 0.75f, 0.97f);
             var outline = _bVol.gameObject.AddComponent<Outline>();
@@ -2915,8 +2915,7 @@ namespace BRCMusicAppPlus
             _bTitle.text = string.IsNullOrEmpty(title) ? "Nothing playing" : title;
             _bArtist.text = artist ?? string.Empty;
             _bAlbum.text = cur != null && _byTrack.TryGetValue(cur, out Entry shown) ? shown.Album : string.Empty;
-            string info = "Deck B " + (DeckBActive ? "[ON]" : "[off]") + "  Volume " + _bVolumeValue + "%\nLeft: back  Right: " +
-                          (_bPaused ? "play" : "pause");
+            string info = "Deck B " + (DeckBActive ? "[ON]" : "[off]") + "  Volume " + _bVolumeValue + "%";
             try
             {
                 var list = GetBList();
@@ -3437,7 +3436,7 @@ namespace BRCMusicAppPlus
             Color32 bg = new Color32(30, 36, 44, 0);   // transparent corners
             Color32 disc = new Color32(12, 14, 18, 255);
             Color32 groove = new Color32(28, 32, 38, 255);
-            Color32 label = new Color32(46, 96, 160, 255);
+            Color32 label = new Color32(255, 255, 255, 255);
             var px = new Color32[size * size];
             float c = (size - 1) * 0.5f;
             for (int y = 0; y < size; y++)

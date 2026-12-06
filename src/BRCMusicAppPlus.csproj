@@ -3,9 +3,9 @@
 	<PropertyGroup>
 		<NoWarn>$(NoWarn);CS0436</NoWarn>
 		<TargetFramework>net472</TargetFramework>
-		<AssemblyName>BRCMusicAppPlusDJ</AssemblyName>
+		<AssemblyName>BRCMusicAppPlus</AssemblyName>
 		<Product>BRC Music App Plus</Product>
-		<Description>Standalone custom music player for the Bomb Rush Cyberfunk phone music app. Songs load lazily from a live folder. Two decks version.</Description>
+		<Description>Standalone custom music player for the Bomb Rush Cyberfunk phone music app. Songs load lazily from a live folder.</Description>
 		<Version>1.1.0</Version>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<LangVersion>latest</LangVersion>
