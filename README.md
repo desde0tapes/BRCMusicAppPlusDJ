@@ -1,7 +1,6 @@
 ## BRCMusicAppPlusDJ
 
-<img width="1011" height="460" alt="JGKAJWGKJWAKG" src="https://github.com/user-attachments/assets/5f3e774a-a4c5-4de4-8c67-0990e782d084" />
-
+<img width="1011" height="460" alt="JGKAJWGKJWAKG" src="https://github.com/user-attachments/assets/ec71a991-c7d7-4b6e-89fe-367b3c770c9f" />
 
 
 Custom songs music player for the Bomb Rush Cyberfunk phone music app. Songs load lazily from a live folder instead of on stage load. Two decks version.
