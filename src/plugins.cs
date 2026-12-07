@@ -364,7 +364,7 @@ namespace BRCMusicAppPlus
                     new AcceptableValueRange<int>(2, 10)));
             _cfgPrefetch = Config.Bind("Performance", "Prefetch Next Track", true,
                 "Load the next track in the background while the current one plays.");
-            _cfgStream = Config.Bind("Performance", "Stream Audio", false,
+            _cfgStream = Config.Bind("Performance", "Stream Audio", true,
                 "Stream from disk instead of fully decoding (near-instant start, much less memory). " +
                 "Disable if you hear glitches. Tracker formats (mod/s3m/it/xm) are always fully loaded.");
 
